@@ -8,7 +8,7 @@
     "react": "^17.0.1",
     "react-dom": "^16.8.6",
     "react-redux": "^7.2.3",
-    "react-router-dom": "5.0.0",
+    "react-router-dom": "5.3.4",
     "react-tradingview-embed": "^1.0.2",
     "react-vis": "^1.11.7",
     "redux": "^4.0.5",
@@ -19,10 +19,10 @@
   "devDependencies": {
     "@babel/helper-builder-react-jsx": "^7.12.13",
     "@babel/helper-regex": "^7.10.5",
-    "react-scripts": "3.0.0"
+    "react-scripts": "3.4.4"
   },
   "resolutions": {
-    "babel-jest": "24.7.1"
+    "babel-jest": "24.9.0"
   },
   "scripts": {
     "start": "react-scripts start",
