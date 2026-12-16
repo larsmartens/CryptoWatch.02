@@ -1,4 +1,4 @@
-# Required check gate (nur Syntax): larsmartens/gate tests, judges and sets the status in one job.
+# Required check gate (Tests, Build): larsmartens/gate tests, judges and sets the status in one job.
 name: gate
 on:
   pull_request_target:
@@ -20,5 +20,5 @@ jobs:
     with:
       runner: 'ubuntu-latest'
       setup: "node"
-      pruefbefehl: "git diff --name-only -z --diff-filter=d \"$BASE\" HEAD > \"$RUNNER_TEMP/geaendert\" && xargs -0 -r bash -c 'rc=0; for f; do case \"$f\" in *.py) python3 -m py_compile \"$f\" ;; *.sh) bash -n \"$f\" ;; *tsconfig*.json|*jsconfig*.json|.vscode/*) continue ;; *.json) python3 -m json.tool \"$f\" >/dev/null ;; *.js|*.mjs|*.cjs) node --check \"$f\" ;; *) continue ;; esac || { echo \"Syntaxfehler: $f\"; rc=1; }; done; exit $rc' _ < \"$RUNNER_TEMP/geaendert\""
+      pruefbefehl: "npx -y yarn@1.22.22 install --frozen-lockfile && npx vitest run && npx vite build"
       volllauf: ""
