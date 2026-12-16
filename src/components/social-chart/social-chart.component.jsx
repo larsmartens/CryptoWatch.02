@@ -1,7 +1,15 @@
 import React from 'react';
-import { TradingViewEmbed, widgetType } from "react-tradingview-embed";
+import { AdvancedChart } from "react-tradingview-embed";
 import FirstChart from '../../components/firstchart/first-chart.components';
-import NewsContainer from '../news/news-container.component';
+
+// studies is not a typed prop of AdvancedChart, so it goes through widgetPropsAny.
+const CHART_STUDIES = {
+  studies: [
+    "MACD@tv-basicstudies",
+    "StochasticRSI@tv-basicstudies",
+    "TripleEMA@tv-basicstudies"
+  ]
+};
 
 class SocialChart extends React.Component {
     constructor(props) {
@@ -10,6 +18,21 @@ class SocialChart extends React.Component {
       this.state = {
         id: this.props.id
       }
+
+      // Created once: the widget reloads its script whenever the props object changes.
+      // Layout values match what react-tradingview-embed 1.x sent for this chart.
+      this.chartProps = {
+        symbol: this.state.id.replace(/['"]+/g, '') + "USD" || 'BTCUSD',
+        interval: "1D",
+        range: "ytd",
+        style: "1",
+        theme: "dark",
+        width: "100%",
+        height: 610,
+        toolbar_bg: "#f1f3f6",
+        allow_symbol_change: true,
+        container_id: "advanced-chart-" + this.state.id
+      };
     }
   
       
@@ -20,19 +43,9 @@ class SocialChart extends React.Component {
       return (
         <div>
           <div>
-        <TradingViewEmbed
-                widgetType={widgetType.ADVANCED_CHART}
-                widgetConfig={{
-                  interval: "1D",
-                  colorTheme: "dark",
-                  width: "100%",
-                  symbol: this.state.id.replace(/['"]+/g, '') + "USD" || 'BTCUSD',
-                  studies: [
-                    "MACD@tv-basicstudies",
-                    "StochasticRSI@tv-basicstudies",
-                    "TripleEMA@tv-basicstudies"
-                  ]
-                }}
+        <AdvancedChart
+                widgetProps={this.chartProps}
+                widgetPropsAny={CHART_STUDIES}
               />
               <div>
                   <div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Switch, Route, Redirect } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { connect } from 'react-redux';
 import { createStructuredSelector } from 'reselect';
 
@@ -53,23 +53,22 @@ class App extends React.Component {
       <div>
         <Header />
         <Ticker />
-        <Switch>
-          <Route exact path='/' component={HomePage} />
-          <Route exact path='/:id' component={AssetPage} />
-          <Route path='/shop' component={ShopPage} />
-          <Route exact path='/checkout' component={CheckoutPage} />
+        <Routes>
+          <Route path='/' element={<HomePage />} />
+          <Route path='/:id' element={<AssetPage />} />
+          <Route path='/shop/*' element={<ShopPage />} />
+          <Route path='/checkout' element={<CheckoutPage />} />
           <Route
-          
             path='/signin'
-            render={() =>
+            element={
               this.props.currentUser ? (
-                <Redirect to='/' />
+                <Navigate to='/' replace />
               ) : (
                 <SignInAndSignUpPage />
               )
             }
           />
-        </Switch>
+        </Routes>
       </div>
     );
   }

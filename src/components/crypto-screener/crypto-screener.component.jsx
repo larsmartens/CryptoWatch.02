@@ -1,27 +1,19 @@
 import React from 'react';
-
-import { TradingViewEmbed, widgetType } from "react-tradingview-embed";
+import { CryptocurrencyMarket } from 'react-tradingview-embed';
 
 import './crypto-screener.styles.scss';
 
+const SCREENER_PROPS = {
+  width: '100%',
+  height: '700',
+  colorTheme: 'dark',
+  defaultColumn: 'performance'
+};
 
-const Screener = () => (
+const Screener = React.memo(() => (
   <div className='screener'>
-
-    
-<TradingViewEmbed
-        className="screener"
-        widgetType={widgetType.SCREENER_CRYPTOCURRENCY}
-        widgetConfig={{
-          width: "100%",
-          height: "700",
-          colorTheme: "dark",
-          defaultColumn: "performance",
-
-        }}
-      />
-
+    <CryptocurrencyMarket widgetProps={SCREENER_PROPS} />
   </div>
-);
+));
 
 export default Screener;

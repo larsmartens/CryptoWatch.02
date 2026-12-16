@@ -1,9 +1,7 @@
 import React from 'react';
-import { TradingViewEmbed, widgetType } from "react-tradingview-embed";
-import FirstChart from '../../components/firstchart/first-chart.components';
 import NewsItem from '../news-item/news-item.component';
 
-const API_KEY = process.env.REACT_APP_API_KEY;
+const API_KEY = import.meta.env.REACT_APP_API_KEY;
 
 class NewsContainer extends React.Component {
     constructor(props) {

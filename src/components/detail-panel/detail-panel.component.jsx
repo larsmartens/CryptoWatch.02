@@ -2,7 +2,7 @@ import React from 'react';
 import './detail-panel.styles.scss';
 import SocialData from '../social-data/social-data.component';
 
-const API_KEY = process.env.REACT_APP_API_KEY;
+const API_KEY = import.meta.env.REACT_APP_API_KEY;
 
 class DetailPanel extends React.Component {
     constructor(props) {
