@@ -24,7 +24,7 @@ var formatter = new Intl.NumberFormat("en-US", {
   //maximumFractionDigits: 0, // (causes 2500.99 to be printed as $2,501)
 });
 
-const API_KEY = process.env.REACT_APP_API_KEY;
+const API_KEY = import.meta.env.REACT_APP_API_KEY;
 
 
 class FirstChart extends React.Component {
@@ -218,7 +218,12 @@ class FirstChart extends React.Component {
                   }}
                 />
   
+                {/* React 19 ignores defaultProps on function components, and react-vis
+                    sets the axis orientation that way; pass it explicitly. */}
                 <XAxis
+                  orientation="bottom"
+                  attr="x"
+                  attrAxis="y"
                   tickFormat={(value) =>
                     new Date(value).toLocaleDateString().split(" ")
                   }
@@ -238,6 +243,9 @@ class FirstChart extends React.Component {
                   }}
                 />
                 <YAxis
+                  orientation="left"
+                  attr="y"
+                  attrAxis="x"
                   tickFormat={(value) => value / 1}
                   tickValues={chartData.y}
                   // title={"Active Number of Addresses"}

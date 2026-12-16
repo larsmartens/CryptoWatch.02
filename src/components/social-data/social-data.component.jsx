@@ -1,7 +1,7 @@
 import React from 'react';
 import './social-data.styles.scss';
 
-const API_KEY = process.env.REACT_APP_API_KEY;
+const API_KEY = import.meta.env.REACT_APP_API_KEY;
 
 class SocialData extends React.Component {
     constructor(props) {

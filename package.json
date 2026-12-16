@@ -4,45 +4,31 @@
   "private": true,
   "dependencies": {
     "firebase": "^10.0.0",
-    "react": "^17.0.1",
-    "react-dom": "^16.8.6",
-    "react-redux": "^7.2.3",
-    "react-router-dom": "5.3.4",
-    "react-tradingview-embed": "^1.0.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-redux": "^9.0.0",
+    "react-router-dom": "7.18.7",
+    "react-tradingview-embed": "^3.0.0",
     "react-vis": "^1.11.7",
-    "redux": "^4.0.5",
+    "redux": "^5.0.0",
     "redux-logger": "^3.0.6",
     "redux-persist": "^6.0.0",
-    "reselect": "^4.0.0",
-    "sass": "^1.32.0"
+    "reselect": "^5.0.0"
   },
   "devDependencies": {
-    "@babel/helper-builder-react-jsx": "^7.12.13",
-    "@babel/helper-regex": "^7.10.5",
-    "react-scripts": "3.4.4"
-  },
-  "resolutions": {
-    "babel-jest": "24.9.0"
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "31.2.0",
+    "sass": "^1.109.0",
+    "vite": "8.4.2",
+    "vitest": "^5.1.2"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": "react-app"
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest"
   }
 }

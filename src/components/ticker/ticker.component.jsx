@@ -1,51 +1,29 @@
 import React from 'react';
-import Directory from '../../components/directory/directory.component';
-import { TradingViewEmbed, widgetType } from "react-tradingview-embed";
+import { TickerTape } from 'react-tradingview-embed';
 
+// Module-level constant: the widget re-injects its script whenever the
+// props object changes identity.
+const TICKER_PROPS = {
+  showSymbolLogo: true,
+  isTransparent: false,
+  displayMode: 'adaptive',
+  colorTheme: 'dark',
+  symbols: [
+    { proName: 'BITSTAMP:ETHUSD', title: 'ETH/USD' },
+    { proName: 'BITSTAMP:BTCUSD', title: 'BTC/USD' },
+    { proName: 'BINANCE:BNBUSDT', title: 'BNB/USDT' },
+    { proName: 'BINANCE:ADAUSD', title: 'ADA/USD' },
+    { proName: 'BINANCE:DOTUSDT', title: 'DOT/USDT' },
+    { proName: 'BINANCE:UNIUSDT', title: 'UNI/USDT' }
+  ]
+};
 
-const Ticker = () => (
-    <div className='homepage'>
-            
+// memo: the widget creates a new ref on every render and would reload
+// the TradingView script each time the App re-renders.
+const Ticker = React.memo(() => (
+  <div className='homepage'>
+    <TickerTape widgetProps={TICKER_PROPS} />
+  </div>
+));
 
-<TradingViewEmbed
-            widgetType={widgetType.TICKER_TAPE}
-            widgetConfig={{
-              showSymbolLogo: true,
-              isTransparent: false,
-              displayMode: "adaptive",
-              colorTheme: "dark",
-              autosize: true,
-              symbols: [
-                {
-                  proName: "BITSTAMP:ETHUSD",
-                  title: "ETH/USD"
-                },
-                {
-                  proName: "BITSTAMP:BTCUSD",
-                  title: "BTC/USD"
-                },
-                {
-                  proName: "BINANCE:BNBUSDT",
-                  title: "BNB/USDT"
-                },
-                {
-                  proName: "BINANCE:ADAUSD",
-                  title: "ADA/USD"
-                },
-                {
-                  proName: "BINANCE:DOTUSDT",
-                  title: "DOT/USDT"
-                },
-                {
-                  proName: "BINANCE:UNIUSDT",
-                  title: "UNI/USDT"
-                }
-              ]
-            }}
-          />
-    </div>
-  );
-  
 export default Ticker;
-  
-
