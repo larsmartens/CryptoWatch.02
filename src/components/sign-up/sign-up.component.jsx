@@ -3,7 +3,10 @@ import React from 'react';
 import FormInput from '../form-input/form-input.component';
 import CustomButton from '../custom-button/custom-button.component';
 
-import { auth, createUserProfileDocument } from '../../firebase/firebase.utils';
+import {
+  createUserProfileDocument,
+  createUserWithEmail
+} from '../../firebase/firebase.utils';
 
 import './sign-up.styles.scss';
 
@@ -30,10 +33,7 @@ class SignUp extends React.Component {
     }
 
     try {
-      const { user } = await auth.createUserWithEmailAndPassword(
-        email,
-        password
-      );
+      const { user } = await createUserWithEmail(email, password);
 
       await createUserProfileDocument(user, { displayName });
 

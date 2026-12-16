@@ -1,6 +1,20 @@
-import firebase from 'firebase/app';
-import 'firebase/firestore';
-import 'firebase/auth';
+import { initializeApp } from 'firebase/app';
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  onSnapshot
+} from 'firebase/firestore';
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut
+} from 'firebase/auth';
 
 const config = {
   apiKey: "AIzaSyA6jyOKurySeN90wvDZV7qGXYbj4MoyZkg",
@@ -12,20 +26,23 @@ const config = {
   measurementId: "G-Q273LTZZBX"
 };
 
-firebase.initializeApp(config);
+const app = initializeApp(config);
+
+export const auth = getAuth(app);
+export const firestore = getFirestore(app);
 
 export const createUserProfileDocument = async (userAuth, additionalData) => {
   if (!userAuth) return;
 
-  const userRef = firestore.doc(`users/${userAuth.uid}`);
+  const userRef = doc(firestore, `users/${userAuth.uid}`);
 
-  const snapShot = await userRef.get();
+  const snapShot = await getDoc(userRef);
 
-  if (!snapShot.exists) {
+  if (!snapShot.exists()) {
     const { displayName, email } = userAuth;
     const createdAt = new Date();
     try {
-      await userRef.set({
+      await setDoc(userRef, {
         displayName,
         email,
         createdAt,
@@ -39,11 +56,20 @@ export const createUserProfileDocument = async (userAuth, additionalData) => {
   return userRef;
 };
 
-export const auth = firebase.auth();
-export const firestore = firebase.firestore();
-
-const provider = new firebase.auth.GoogleAuthProvider();
+const provider = new GoogleAuthProvider();
 provider.setCustomParameters({ prompt: 'select_account' });
-export const signInWithGoogle = () => auth.signInWithPopup(provider);
+export const signInWithGoogle = () => signInWithPopup(auth, provider);
 
-export default firebase;
+export const onAuthStateChangedListener = callback =>
+  onAuthStateChanged(auth, callback);
+
+export const onDocumentSnapshot = (docRef, callback) =>
+  onSnapshot(docRef, callback);
+
+export const signInWithEmail = (email, password) =>
+  signInWithEmailAndPassword(auth, email, password);
+
+export const createUserWithEmail = (email, password) =>
+  createUserWithEmailAndPassword(auth, email, password);
+
+export const signOutUser = () => signOut(auth);

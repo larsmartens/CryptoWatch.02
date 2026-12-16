@@ -12,7 +12,11 @@ import CheckoutPage from './pages/checkout/checkout.component';
 
 import Header from './components/header/header.component';
 import Ticker from './components/ticker/ticker.component';
-import { auth, createUserProfileDocument } from './firebase/firebase.utils';
+import {
+  createUserProfileDocument,
+  onAuthStateChangedListener,
+  onDocumentSnapshot
+} from './firebase/firebase.utils';
 import AssetPage from './pages/asset/asset-page.component';
 
 import { setCurrentUser } from './redux/user/user.actions';
@@ -24,11 +28,11 @@ class App extends React.Component {
   componentDidMount() {
     const { setCurrentUser } = this.props;
 
-    this.unsubscribeFromAuth = auth.onAuthStateChanged(async userAuth => {
+    this.unsubscribeFromAuth = onAuthStateChangedListener(async userAuth => {
       if (userAuth) {
         const userRef = await createUserProfileDocument(userAuth);
 
-        userRef.onSnapshot(snapShot => {
+        onDocumentSnapshot(userRef, snapShot => {
           setCurrentUser({
             id: snapShot.id,
             ...snapShot.data()
